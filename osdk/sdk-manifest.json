@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-014-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic0149",
+  "ontologySha256": "1f63bfbb053e8715e70a64fd7ac9a86677810d9ae82869bfbcd90641144e77e7",
+  "ontologyMetadataSha256": "c3584c96fe5df5211345199ae5f4bb44aad7ae43c64bf0386875f441259bdba5",
+  "sdkTreeSha256": "336add39445995ca77ec94f47d52b1cbff90faebe200d14711d804ecacb081eb",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "63a815510beebb183bb14baf7d97a4d30db9e29f2234a2a28a507b0bcf94db3c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "d203fe9dad6dd18fe553260026cac4dc655981656b185652cb74bc13a88cd4f7"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "4419277f0b3a8fb79bd758163f824f6cae63db2cd0c0e09740353cd36deee508"
+    },
+    {
+      "path": "sdk/ontology/actions/activateCostThreshold.ts",
+      "sha256": "a1130d49cb27b2fba5962d7c344b164c97b11b49b19f16aa4d444cf760ab91e2"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernanceDecision.ts",
+      "sha256": "725d3280504cddb57df07c39b21976c15622e8fd6241f9d8b61d38f5ed4e0e58"
+    },
+    {
+      "path": "sdk/ontology/actions/logHusbandryBatch.ts",
+      "sha256": "18ac7289035a1e63a98cc86582d5c3b9b0e3ddda82212b9ecb79be00ac9c048a"
+    },
+    {
+      "path": "sdk/ontology/actions/registerFarmFacility.ts",
+      "sha256": "c6fda032828ac005120ab28ddf02d7a976c6d3bb0493165dee69a8a4cb764ecb"
+    },
+    {
+      "path": "sdk/ontology/actions/updateAnimalLinePopulation.ts",
+      "sha256": "46a95a5317cc096272e6bb91420e14e6898dde692d16f27c0c18b7b57ea229ff"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "623bb23ac2d12c43f7655569c8b2ea90a1be2cc29a4b4b35e85d5f42ec554bf9"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "aef9502fef0b61b422eb8896e864f2543d663c455eba73693817e4b241f6f76d"
+    },
+    {
+      "path": "sdk/ontology/objects/AnimalLine.ts",
+      "sha256": "2c5533cfe67469d25c60c34ac73ee684fb62f9dcced5ea80bfa9d25e02921abb"
+    },
+    {
+      "path": "sdk/ontology/objects/CostThreshold.ts",
+      "sha256": "d2a55f98e44d822a1215343e406fd9c3d030f6a56d98c64186aac43292ba34e4"
+    },
+    {
+      "path": "sdk/ontology/objects/FarmFacility.ts",
+      "sha256": "76dc437e00a6a0c9539fc8afcd180051ed37e122a1b8cebba9b17192914a85d1"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceRecord.ts",
+      "sha256": "16355f1ced115e453200c77dc0ccbdf9fedf4bdde5e89d386a60255c7df554b8"
+    },
+    {
+      "path": "sdk/ontology/objects/HusbandryBatch.ts",
+      "sha256": "fe8432de09ff91dcdb756b3bd5be5b93dc129274db2aaa6a9cf480fc259b90a3"
+    },
+    {
+      "path": "sdk/ontology/objects/OperationSchedule.ts",
+      "sha256": "47eee42627236b291b6dc18e64005253927c4b609fb384eb6743962f1ffbe266"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

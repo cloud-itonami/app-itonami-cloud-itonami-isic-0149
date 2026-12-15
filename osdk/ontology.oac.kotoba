@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-0149
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.otherlivestockfarmoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-0149")
+  (:iri-base "https://itonami.cloud/ns/other-livestock-farm-operations#")
+
+  (class :other-livestock-farm-operations/FarmFacility
+    (:extends [:kotoba/Resource])
+    (:implements [:other-livestock-farm-operations/DomainGovernedArtifact])
+    (:primary-key :other-livestock-farm-operations/facilityId)
+    (:required [:other-livestock-farm-operations/facilityId :other-livestock-farm-operations/facilityName :other-livestock-farm-operations/isicLine :other-livestock-farm-operations/regionCode :other-livestock-farm-operations/registrationDate :other-livestock-farm-operations/activeStatus])
+    (:invariant "A FarmFacility must have a valid ISIC 0149 sub-classification and an active registration before any HusbandryBatch or OperationSchedule can")
+    (:meaning "governor"))
+
+  (class :other-livestock-farm-operations/HusbandryBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:other-livestock-farm-operations/DomainGovernedArtifact])
+    (:primary-key :other-livestock-farm-operations/batchId)
+    (:required [:other-livestock-farm-operations/batchId :other-livestock-farm-operations/activityType :other-livestock-farm-operations/batchDate :other-livestock-farm-operations/quantityRecorded :other-livestock-farm-operations/notes :other-livestock-farm-operations/verifiedFlag :other-livestock-farm-operations/facilityId])
+    (:invariant "Every HusbandryBatch must be verified within 24 hours of batchDate; unverified batches older than 24 hours trigger an escalation GovernanceR")
+    (:meaning "governor"))
+
+  (class :other-livestock-farm-operations/OperationSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:other-livestock-farm-operations/DomainGovernedArtifact])
+    (:primary-key :other-livestock-farm-operations/scheduleId)
+    (:required [:other-livestock-farm-operations/scheduleId :other-livestock-farm-operations/taskName :other-livestock-farm-operations/scheduledStart :other-livestock-farm-operations/scheduledEnd :other-livestock-farm-operations/estimatedYield :other-livestock-farm-operations/priorityLevel :other-livestock-farm-operations/facilityId])
+    (:invariant "An OperationSchedule cannot be approved if any active CostThreshold linked to its associated AnimalLine would be breached by the estimatedYi")
+    (:meaning "governor"))
+
+  (class :other-livestock-farm-operations/GovernanceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:other-livestock-farm-operations/DomainGovernedArtifact])
+    (:primary-key :other-livestock-farm-operations/governanceId)
+    (:required [:other-livestock-farm-operations/governanceId :other-livestock-farm-operations/decisionType :other-livestock-farm-operations/policyRule :other-livestock-farm-operations/decisionTimestamp :other-livestock-farm-operations/complianceScore :other-livestock-farm-operations/escalationRequired :other-livestock-farm-operations/scheduleId])
+    (:invariant "AnimalLine.populationCount must never be negative, and any update must produce a timestamp strictly after lastUpdate.")
+    (:meaning "governor"))
+
+  (class :other-livestock-farm-operations/AnimalLine
+    (:extends [:kotoba/Resource])
+    (:implements [:other-livestock-farm-operations/DomainGovernedArtifact])
+    (:primary-key :other-livestock-farm-operations/lineId)
+    (:required [:other-livestock-farm-operations/lineId :other-livestock-farm-operations/lineName :other-livestock-farm-operations/speciesCode :other-livestock-farm-operations/populationCount :other-livestock-farm-operations/lastUpdate :other-livestock-farm-operations/breedingCycleDays :other-livestock-farm-operations/facilityId])
+    (:invariant "An OperationSchedule must have scheduledEnd strictly after scheduledStart, and must be closed (governance-approved or cancelled) within 7 da")
+    (:meaning "governor"))
+
+  (class :other-livestock-farm-operations/CostThreshold
+    (:extends [:kotoba/Resource])
+    (:implements [:other-livestock-farm-operations/DomainGovernedArtifact])
+    (:primary-key :other-livestock-farm-operations/thresholdId)
+    (:required [:other-livestock-farm-operations/thresholdId :other-livestock-farm-operations/thresholdName :other-livestock-farm-operations/limitValue :other-livestock-farm-operations/unitOfMeasure :other-livestock-farm-operations/alertLevel :other-livestock-farm-operations/isActive :other-livestock-farm-operations/lineId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A defined cost or resource threshold used by the governor to evaluate operational feasibility and trigger alerts."))
+
+  (relation :other-livestock-farm-operations/facilityHasHusbandryBatch
+    (:from :other-livestock-farm-operations/FarmFacility)
+    (:to :other-livestock-farm-operations/HusbandryBatch)
+    (:foreign-key :other-livestock-farm-operations/facilityId))
+
+  (relation :other-livestock-farm-operations/facilityHasSchedule
+    (:from :other-livestock-farm-operations/FarmFacility)
+    (:to :other-livestock-farm-operations/OperationSchedule)
+    (:foreign-key :other-livestock-farm-operations/facilityId))
+
+  (relation :other-livestock-farm-operations/scheduleGovernedByRecord
+    (:from :other-livestock-farm-operations/OperationSchedule)
+    (:to :other-livestock-farm-operations/GovernanceRecord)
+    (:foreign-key :other-livestock-farm-operations/scheduleId))
+
+  (relation :other-livestock-farm-operations/facilitySupportsAnimalLine
+    (:from :other-livestock-farm-operations/FarmFacility)
+    (:to :other-livestock-farm-operations/AnimalLine)
+    (:foreign-key :other-livestock-farm-operations/facilityId))
+
+  (relation :other-livestock-farm-operations/animalLineMonitoredByThreshold
+    (:from :other-livestock-farm-operations/AnimalLine)
+    (:to :other-livestock-farm-operations/CostThreshold)
+    (:foreign-key :other-livestock-farm-operations/lineId))
+
+  (action :other-livestock-farm-operations/register-farm-facility
+    (:target :other-livestock-farm-operations/FarmFacility)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new farm facility record with ISIC 0149 classification and activates it for operations tracking."))
+
+  (action :other-livestock-farm-operations/log-husbandry-batch
+    (:target :other-livestock-farm-operations/HusbandryBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new husbandry activity batch (feeding, breeding, or health-check) against a facility."))
+
+  (action :other-livestock-farm-operations/approve-governance-decision
+    (:target :other-livestock-farm-operations/GovernanceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a governance record as approved, confirming the policy check passed and allowing the associated operation to proceed."))
+
+  (action :other-livestock-farm-operations/update-animal-line-population
+    (:target :other-livestock-farm-operations/AnimalLine)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the population count and last-update timestamp for a specific animal line."))
+
+  (action :other-livestock-farm-operations/activate-cost-threshold
+    (:target :other-livestock-farm-operations/CostThreshold)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enables a cost threshold for enforcement, triggering governor evaluation against operational data."))
+
+)
