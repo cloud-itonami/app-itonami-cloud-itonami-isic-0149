@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AnimalLine } from './AnimalLine.js';
+import type { Isic0149ConceptNode } from './Isic0149ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CostThreshold {
+export namespace Isic0149CrosswalkEdge {
   export type PropertyKeys =
-    | 'alertLevel'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'limitValue'
-    | 'lineId'
-    | 'thresholdId'
-    | 'thresholdName'
-    | 'unitOfMeasure'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly animalLine: $SingleLinkAccessor<AnimalLine>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic0149ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AlertLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly alertLevel: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -69,39 +82,33 @@ export namespace CostThreshold {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LimitValue'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly limitValue: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lineId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ThresholdId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly thresholdId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ThresholdName'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly thresholdName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'UnitOfMeasure'
-     */
-    readonly unitOfMeasure: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace CostThreshold {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CostThreshold, CostThreshold.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0149CrosswalkEdge, Isic0149CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CostThreshold.Props = keyof CostThreshold.Props,
-  > = $Osdk.Instance<CostThreshold, OPTIONS, K>;
+    K extends keyof Isic0149CrosswalkEdge.Props = keyof Isic0149CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic0149CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CostThreshold.Props = keyof CostThreshold.Props,
+    K extends keyof Isic0149CrosswalkEdge.Props = keyof Isic0149CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CostThreshold extends $ObjectTypeDefinition {
+export interface Isic0149CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CostThreshold';
-  primaryKeyApiName: 'thresholdId';
+  apiName: 'Isic0149CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CostThreshold.ObjectSet;
-    props: CostThreshold.Props;
-    linksType: CostThreshold.Links;
-    strictProps: CostThreshold.StrictProps;
-    requiredProps: 'thresholdId';
-    apiName: 'CostThreshold';
-    description: 'A defined cost or resource threshold used by the governor to evaluate operational feasibility and trigger alerts.';
-    displayName: 'Cost Threshold';
+    objectSet: Isic0149CrosswalkEdge.ObjectSet;
+    props: Isic0149CrosswalkEdge.Props;
+    linksType: Isic0149CrosswalkEdge.Links;
+    strictProps: Isic0149CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic0149CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-0149 concepts to external registries.';
+    displayName: 'ISIC-0149 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,42 @@ export interface CostThreshold extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      animalLine: $ObjectMetadata.Link<AnimalLine, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic0149ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'thresholdId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AlertLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      alertLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +217,33 @@ export interface CostThreshold extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LimitValue'
+       *   display name: 'OntologyVerificationState'
        */
-      limitValue: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineId'
+       *   display name: 'RepositoryAnchorId'
        */
-      lineId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ThresholdId'
+       *   display name: 'TargetConceptCode'
        */
-      thresholdId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ThresholdName'
+       *   display name: 'TargetSchemeCode'
        */
-      thresholdName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'UnitOfMeasure'
-       */
-      unitOfMeasure: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface CostThreshold extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CostThreshold';
+    rid: 'ri.Isic0149CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'thresholdId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CostThreshold = {
+export const Isic0149CrosswalkEdge = {
   type: 'object',
-  apiName: 'CostThreshold',
+  apiName: 'Isic0149CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'thresholdId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CostThreshold',
+    rid: 'ri.Isic0149CrosswalkEdge',
   },
-} satisfies CostThreshold & { internalDoNotUseMetadata: { rid: string } } as CostThreshold;
+} satisfies Isic0149CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic0149CrosswalkEdge;
